@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Student Mark Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark app-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Student Marks</a>
+        <span class="navbar-text text-white-50">
+            Management Dashboard
+        </span>
+    </div>
+</nav>
+
+<main class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 mb-1">Student Mark Management System</h1>
+            <p class="text-secondary mb-0">
+                Add, update, view and analyse exam results.
+            </p>
+        </div>
+
+        <button class="btn btn-primary" id="newMarkBtn">
+            + Add Student Mark
+        </button>
+    </div>
+
+    <div id="alertArea" aria-live="polite"></div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Total records</div>
+                <div class="stat-value" id="totalCount">0</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Average marks</div>
+                <div class="stat-value" id="averageMarks">—</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Highest marks</div>
+                <div class="stat-value" id="highestMarks">—</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reports and Filters -->
+    <section class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white">
+            <h2 class="h5 mb-0">Reports & Filters</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-sm-6 col-lg-3">
+                    <label class="form-label" for="minMarks">
+                        Minimum marks
+                    </label>
+                    <input class="form-control"
+                           type="number"
+                           min="0"
+                           max="100"
+                           id="minMarks"
+                           placeholder="e.g. 60">
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <button class="btn btn-outline-primary w-100"
+                            id="thresholdBtn">
+                        Threshold report
+                    </button>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <label class="form-label" for="subjectFilter">
+                        Subject
+                    </label>
+                    <input class="form-control"
+                           id="subjectFilter"
+                           placeholder="e.g. Mathematics">
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <button class="btn btn-outline-primary w-100"
+                            id="subjectBtn">
+                        Subject report
+                    </button>
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <label class="form-label" for="topLimit">
+                        Top scorers limit
+                    </label>
+                    <input class="form-control"
+                           type="number"
+                           min="1"
+                           max="100"
+                           id="topLimit"
+                           value="5">
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <button class="btn btn-outline-success w-100"
+                            id="topBtn">
+                        Show top scorers
+                    </button>
+                </div>
+
+                <div class="col-sm-12 col-lg-3">
+                    <button class="btn btn-outline-secondary w-100"
+                            id="allBtn">
+                        Show all records
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Marks Table -->
+    <section class="card shadow-sm">
+
+        <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+            <h2 class="h5 mb-0" id="tableTitle">
+                All Student Marks
+            </h2>
+
+            <span class="badge text-bg-light" id="resultCount">
+                0 records
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student name</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Exam date</th>
+                        <th>Result</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="marksTable">
+
+                    <tr>
+                        <td colspan="7"
+                            class="text-center text-secondary py-4">
+                            Loading records...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Add / Edit Student Modal -->
+<div class="modal fade" id="markModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form id="markForm">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-5" id="modalTitle">
+                        Add Student Mark
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="studentId">
+
+                    <!-- Student Name -->
+                    <div class="mb-3">
+
+                        <label class="form-label" for="studentName">
+                            Student name
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="studentName"
+                            maxlength="100"
+                            placeholder="Enter student name"
+                            pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .'-]*"
+                            title="Name must contain letters only. Numbers are not allowed."
+                            required>
+
+                        <div class="form-text">
+                            Enter letters only. Numbers are not allowed.
+                        </div>
+
+                    </div>
+
+                    <!-- Subject Dropdown -->
+                    <div class="mb-3">
+
+                        <label class="form-label" for="subjectSelect">
+                            Select subject
+                        </label>
+
+                        <select class="form-select"
+                                id="subjectSelect"
+                                required>
+
+                            <option value="">-- Select Subject --</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Social Science">Social Science</option>
+                            <option value="Kannada">Kannada</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Other">Other (Enter manually)</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Custom Subject -->
+                    <div class="mb-3" id="customSubjectDiv" hidden>
+
+                        <label class="form-label" for="customSubject">
+                            Enter your subject name
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="customSubject"
+                            maxlength="50"
+                            placeholder="Enter subject name">
+
+                    </div>
+
+                    <!-- Subject value used by existing app.js -->
+                    <input type="hidden" id="subject">
+
+                    <!-- Marks -->
+                    <div class="mb-3">
+
+                        <label class="form-label" for="marks">
+                            Marks (0–100)
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="marks"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+                    <!-- Exam Date -->
+                    <div class="mb-3">
+
+                        <label class="form-label" for="examDate">
+                            Exam date
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="examDate"
+                            type="date"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button class="btn btn-primary"
+                            type="submit"
+                            id="saveBtn">
+                        Save record
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Form validation and subject selection -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const nameInput = document.getElementById("studentName");
+
+    const subjectSelect = document.getElementById("subjectSelect");
+
+    const customSubjectDiv = document.getElementById("customSubjectDiv");
+
+    const customSubject = document.getElementById("customSubject");
+
+    const subjectInput = document.getElementById("subject");
+
+    const markForm = document.getElementById("markForm");
+
+    // Student name: letters, spaces, apostrophes and hyphens only
+    nameInput.addEventListener("input", function () {
+
+        const validName = /^[\p{L}][\p{L} .'-]*$/u;
+
+        if (this.value !== "" && !validName.test(this.value)) {
+            this.setCustomValidity(
+                "Numbers and special characters are not allowed in student names."
+            );
+        } else {
+            this.setCustomValidity("");
+        }
+
+    });
+
+    // Subject dropdown selection
+    subjectSelect.addEventListener("change", function () {
+
+        if (this.value === "Other") {
+
+            customSubjectDiv.hidden = false;
+            customSubject.required = true;
+            subjectInput.value = "";
+
+        } else {
+
+            customSubjectDiv.hidden = true;
+            customSubject.required = false;
+            customSubject.value = "";
+            subjectInput.value = this.value;
+
+        }
+
+    });
+
+    // Custom subject
+    customSubject.addEventListener("input", function () {
+        subjectInput.value = this.value.trim();
+    });
+
+    // Final validation before saving
+    markForm.addEventListener("submit", function (event) {
+
+        const validName = /^[\p{L}][\p{L} .'-]*$/u;
+
+        if (!validName.test(nameInput.value.trim())) {
+
+            event.preventDefault();
+            nameInput.setCustomValidity("Please enter a valid name using letters only.");
+            nameInput.reportValidity();
+            return;
+
+        }
+
+        if (subjectSelect.value === "Other") {
+
+            if (!customSubject.value.trim()) {
+                event.preventDefault();
+                customSubject.reportValidity();
+                return;
+            }
+
+            subjectInput.value = customSubject.value.trim();
+
+        } else {
+
+            subjectInput.value = subjectSelect.value;
+
+        }
+
+        if (!subjectInput.value.trim()) {
+            event.preventDefault();
+            subjectSelect.reportValidity();
+        }
+
+    });
+
+});
+</script>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
