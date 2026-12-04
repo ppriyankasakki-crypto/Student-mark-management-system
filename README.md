@@ -96,3 +96,22 @@ The `studentId` is generated automatically and is not required in POST/PUT reque
 ## Notes
 - Bootstrap CSS/JS are loaded from jsDelivr, so an internet connection is needed for the Bootstrap assets.
 - This H2 edition is intended for running without MySQL. If your college rubric strictly requires MySQL, use the MySQL edition instead.
+
+---
+
+# Project Output Screenshots
+
+### 1. Dashboard
+![Dashboard](Screenshots/Dashboard.png)
+
+### 2. Add Student Marks
+![Add Student Marks](Screenshots/Add.png)
+
+### 3. Update Student Records
+![Update Student Records](Screenshots/Update.png)
+
+### 4. Delete Student Records
+![Delete Student Records](Screenshots/Delete.png)
+
+### 5. Reports
+![Student Marks Reports](Screenshots/Reports.png)
