@@ -34,6 +34,7 @@ From the project folder:
 ```bash
 mvn spring-boot:run
 ```
+
 Or package and run:
 ```bash
 mvn clean package
@@ -102,16 +103,16 @@ The `studentId` is generated automatically and is not required in POST/PUT reque
 # Project Output Screenshots
 
 ### 1. Dashboard
-![Dashboard](Screenshots/Dashboard.png)
+![Dashboard Screenshot](./Screenshots/Dashboard.png)
 
 ### 2. Add Student Marks
-![Add Student Marks](Screenshots/Add.png)
+![Add Student Marks Screenshot](./Screenshots/Add.png)
 
 ### 3. Update Student Records
-![Update Student Records](Screenshots/Update.png)
+![Update Student Records Screenshot](./Screenshots/Update.png)
 
 ### 4. Delete Student Records
-![Delete Student Records](Screenshots/Delete.png)
+![Delete Student Records Screenshot](./Screenshots/Delete.png)
 
-### 5. Reports
-![Student Marks Reports](Screenshots/Reports.png)
+### 5. Student Marks Reports
+![Updated Reports Screenshot](./Screenshots/Reports.png)
