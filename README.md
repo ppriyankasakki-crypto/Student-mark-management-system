@@ -99,7 +99,12 @@ The `studentId` is generated automatically and is not required in POST/PUT reque
 - This H2 edition is intended for running without MySQL. If your college rubric strictly requires MySQL, use the MySQL edition instead.
 
 ---
-##Live Demo : student-mark-management-system-production-6a5660fe.up.railway.app
+## 🚀 Live Demo
+
+**Click here to access the application:**
+
+[Student Mark Management System - Live Demo](https://student-mark-management-system-production-6a5660fe.up.railway.app/)
+
 
 # Project Output Screenshots
 
