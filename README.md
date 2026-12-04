@@ -114,5 +114,4 @@ The `studentId` is generated automatically and is not required in POST/PUT reque
 ### 4. Delete Student Records
 ![Delete Student Records Screenshot](./Screenshots/Delete.png)
 
-### 5. Student Marks Reports
-![Reports Screenshot](./Screenshots/Reports.png)
+
